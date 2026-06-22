@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Meet MOM Generator",
+  "version": "1.0.0",
+  "description": "Captures Google Meet live captions and generates detailed Minutes of Meeting (MOM) as a Word document using a local Ollama model.",
+  "permissions": ["activeTab", "storage", "tabs", "scripting"],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Meet MOM Generator"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

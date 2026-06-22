@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Meet MOM Generator</title>
+  </head>
+  <body>
+    <header>
+      <h1>📝 Meet MOM Generator</h1>
+      <p class="sub">Live captions → detailed Minutes of Meeting (Word doc)</p>
+    </header>
+
+    <section class="status-bar">
+      <span id="dot" class="dot idle"></span>
+      <span id="statusText">Open a Google Meet tab to begin.</span>
+    </section>
+
+    <section class="controls">
+      <button id="startBtn" class="btn primary">▶ Start capture</button>
+      <button id="stopBtn" class="btn" disabled>⏹ Stop</button>
+      <button id="clearBtn" class="btn ghost">Clear</button>
+    </section>
+
+    <section class="meta">
+      <label>
+        Meeting title
+        <input id="title" type="text" placeholder="Weekly Sync" />
+      </label>
+
+      <label>
+        AI provider
+        <select id="provider">
+          <option value="gemini">Gemini (Google API — free tier)</option>
+          <option value="ollama">Ollama (local, offline)</option>
+        </select>
+      </label>
+
+      <!-- Gemini settings -->
+      <div id="geminiBlock">
+        <label>
+          Gemini API key
+          <input id="geminiKey" type="password" placeholder="Paste key from aistudio.google.com/apikey" />
+        </label>
+        <label>
+          Model
+          <input id="geminiModel" type="text" value="gemini-2.5-flash" />
+        </label>
+      </div>
+
+      <!-- Ollama settings -->
+      <div id="ollamaBlock" class="row hidden">
+        <label>
+          Ollama URL
+          <input id="ollamaUrl" type="text" value="http://localhost:11434" />
+        </label>
+        <label>
+          Model
+          <input id="model" type="text" value="llama3.1" />
+        </label>
+      </div>
+    </section>
+
+    <section class="transcript-block">
+      <div class="transcript-head">
+        <span>Captured transcript (<span id="segCount">0</span> segments)</span>
+        <button id="refreshBtn" class="link">refresh</button>
+      </div>
+      <textarea id="transcript" placeholder="Captured caption text will appear here. You can also paste a transcript manually." spellcheck="false"></textarea>
+    </section>
+
+    <section class="generate">
+      <button id="genBtn" class="btn primary wide">⚙️ Generate MOM</button>
+    </section>
+
+    <section id="resultBlock" class="result hidden">
+      <div class="result-head">
+        <span>Minutes of Meeting</span>
+        <div>
+          <button id="copyBtn" class="link">Copy</button>
+          <button id="downloadBtn" class="link strong">Download .doc</button>
+        </div>
+      </div>
+      <div id="momPreview" class="mom-preview"></div>
+    </section>
+
+    <footer>
+      <p class="hint">
+        Turn on <b>captions</b> in Google Meet (CC button). Needs
+        <a href="https://ollama.com" target="_blank">Ollama</a> running locally.
+      </p>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
